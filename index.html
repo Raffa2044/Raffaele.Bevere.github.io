@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">⚡</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">🏠 Home</a></li>
+      <li><a href="pokedex.html">⚡ Pokédex</a></li>
+      <li><a href="games.html">🎮 Giochi</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="home-hero">
+    <div class="home-hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="home-hero-content">
+      <div class="avatar-wrap">
+        <div class="avatar avatar-glow" id="avatar-display">
+          <img src="https://cdn.myanimelist.net/images/characters/10/470513.jpg" alt="Shadow">
+        </div>
+
+      </div>
+      <h1 class="home-title">Raffaele <span>Bevere</span></h1>
+      <p class="home-tagline">👨‍💻 Studente &nbsp;·&nbsp; Milano</p>
+      <div class="home-hero-btns">
+        <a class="btn btn-primary"   href="pokedex.html">⚡ Pokédex</a>
+        <a class="btn btn-secondary" href="games.html">🎮 Giochi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <div class="home-about">
+    <div class="about-card">
+      <p class="about-bio">
+        Ciao! Sono uno studente appassionato di tecnologia, videogiochi e Pokémon.
+        In questo sito trovi il mio Pokédex personale e qualche giochino per passare il tempo.
+      </p>
+      <div class="about-details">
+        <span>📍 Milano, Italia</span>
+        <span>🎂 19 anni</span>
+        <span>📧 raffa2044@gmail.com</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FEATURE TILES ── -->
+  <div class="home-features">
+
+    <a class="feature-tile" href="pokedex.html">
+      <div class="ft-icon">
+        <svg viewBox="0 0 100 100" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="4"/>
+          <path d="M4 50 h92" stroke="rgba(255,255,255,.1)" stroke-width="4"/>
+          <path d="M4 50 a46 46 0 0 1 92 0" fill="rgba(124,58,237,.2)"/>
+          <circle cx="50" cy="50" r="14" fill="var(--bg2)" stroke="rgba(255,255,255,.15)" stroke-width="4"/>
+          <circle cx="50" cy="50" r="7"  fill="var(--accent)" opacity=".9"/>
+        </svg>
+      </div>
+      <div class="ft-body">
+        <h2>Pokédex</h2>
+        <p>Tutti i 1025 Pokémon. Cerca e filtra per tipo o generazione, segna quelli catturati, scopri evoluzioni, forme Mega e varianti ✨ Shiny.</p>
+        <span class="ft-cta">Esplora →</span>
+      </div>
+      <div class="ft-progress">
+        <div class="ft-prog-bar"><div class="ft-prog-fill" id="dex-fill"></div></div>
+        <span id="dex-pct" style="font-size:.8rem;color:var(--text2);white-space:nowrap">0%</span>
+      </div>
+    </a>
+
+    <a class="feature-tile" href="games.html">
+      <div class="ft-icon" style="font-size:4rem;line-height:1">🎮</div>
+      <div class="ft-body">
+        <h2>Mini Giochi</h2>
+        <p>Tre giochi classici nel browser. Testa i riflessi con Snake, la memoria con le carte Pokémon, o sfida la CPU imbattibile al Tris.</p>
+        <span class="ft-cta">Gioca →</span>
+      </div>
+      <div class="ft-games-list">
+        <span>🐍 Snake</span>
+        <span>🃏 Memory</span>
+        <span>✖️ Tris</span>
+      </div>
+    </a>
+
+  </div>
+
+  <script>
+  (() => {
+    /* ── Pokédex progress bar ── */
+    const caught = JSON.parse(localStorage.getItem('caughtPokemon') || '[]');
+    const pct = Math.round(caught.length / 1025 * 100);
+    document.getElementById('dex-pct').textContent = pct + '%';
+    setTimeout(() => document.getElementById('dex-fill').style.width = pct + '%', 500);
+  })();
+  </script>
+</body>
+</html>

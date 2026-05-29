@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex — PokéHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">⚡</div>
+    <ul class="nav-links">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="pokedex.html" class="active">⚡ Pokédex</a></li>
+      <li><a href="games.html">🎮 Giochi</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HEADER + FILTERS ── -->
+  <div class="pokedex-header">
+    <h1>⚡ Pokédex Completo</h1>
+    <p class="poke-count">
+      <b id="caught-count">0</b> / <span id="total-count">1025</span> catturati &nbsp;·&nbsp;
+      <span id="filtered-count">1025</span> mostrati
+    </p>
+
+    <div class="filters">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Cerca per nome o numero…">
+      </div>
+
+      <select id="type-filter">
+        <option value="">Tutti i tipi</option>
+        <option value="normal">Normal</option>
+        <option value="fire">Fire</option>
+        <option value="water">Water</option>
+        <option value="electric">Electric</option>
+        <option value="grass">Grass</option>
+        <option value="ice">Ice</option>
+        <option value="fighting">Fighting</option>
+        <option value="poison">Poison</option>
+        <option value="ground">Ground</option>
+        <option value="flying">Flying</option>
+        <option value="psychic">Psychic</option>
+        <option value="bug">Bug</option>
+        <option value="rock">Rock</option>
+        <option value="ghost">Ghost</option>
+        <option value="dragon">Dragon</option>
+        <option value="dark">Dark</option>
+        <option value="steel">Steel</option>
+        <option value="fairy">Fairy</option>
+      </select>
+
+      <select id="type-filter-2">
+        <option value="">+ Secondo tipo</option>
+        <option value="normal">Normal</option>
+        <option value="fire">Fire</option>
+        <option value="water">Water</option>
+        <option value="electric">Electric</option>
+        <option value="grass">Grass</option>
+        <option value="ice">Ice</option>
+        <option value="fighting">Fighting</option>
+        <option value="poison">Poison</option>
+        <option value="ground">Ground</option>
+        <option value="flying">Flying</option>
+        <option value="psychic">Psychic</option>
+        <option value="bug">Bug</option>
+        <option value="rock">Rock</option>
+        <option value="ghost">Ghost</option>
+        <option value="dragon">Dragon</option>
+        <option value="dark">Dark</option>
+        <option value="steel">Steel</option>
+        <option value="fairy">Fairy</option>
+      </select>
+
+      <select id="gen-filter">
+        <option value="">Tutte le gen.</option>
+        <option value="1">Gen I   (1-151)</option>
+        <option value="2">Gen II  (152-251)</option>
+        <option value="3">Gen III (252-386)</option>
+        <option value="4">Gen IV  (387-493)</option>
+        <option value="5">Gen V   (494-649)</option>
+        <option value="6">Gen VI  (650-721)</option>
+        <option value="7">Gen VII (722-809)</option>
+        <option value="8">Gen VIII(810-905)</option>
+        <option value="9">Gen IX  (906-1025)</option>
+      </select>
+
+      <select id="sort-filter">
+        <option value="num">Numero ↑</option>
+        <option value="name">Nome A→Z</option>
+        <option value="name-desc">Nome Z→A</option>
+        <option value="num-desc">Numero ↓</option>
+      </select>
+
+      <div class="filter-btns">
+        <button class="filter-btn active" data-show="all">Tutti</button>
+        <button class="filter-btn" data-show="caught">✅ Catturati</button>
+        <button class="filter-btn" data-show="missing">❌ Mancanti</button>
+      </div>
+      <button class="shiny-btn" id="shiny-toggle">✨ Shiny</button>
+    </div>
+  </div>
+
+  <!-- ── GRID ── -->
+  <div class="pokemon-grid" id="pokemon-grid"></div>
+  <div class="load-more-wrap" id="load-more-wrap" style="display:none">
+    <button class="btn btn-secondary" id="load-more-btn">Carica altri →</button>
+  </div>
+
+  <!-- ── MODAL ── -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal-box">
+      <div class="modal-header">
+        <h2 id="m-name">—</h2>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/pokedex.js"></script>
+</body>
+</html>

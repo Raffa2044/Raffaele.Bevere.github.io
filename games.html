@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giochi — PokéHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">⚡</div>
+    <ul class="nav-links">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="pokedex.html">⚡ Pokédex</a></li>
+      <li><a href="games.html" class="active">🎮 Giochi</a></li>
+    </ul>
+  </nav>
+
+  <div class="games-header">
+    <h1>🎮 Mini Giochi</h1>
+    <p>Tre giochi classici direttamente nel browser. Usa le frecce / WASD per il serpente!</p>
+
+    <div class="game-tabs">
+      <button class="game-tab active" data-tab="snake">🐍 Snake</button>
+      <button class="game-tab"        data-tab="memory">🃏 Memory Pokémon</button>
+      <button class="game-tab"        data-tab="ttt">✖️ Tris (TicTacToe)</button>
+    </div>
+  </div>
+
+  <div class="game-container">
+
+    <!-- ══ SNAKE ══ -->
+    <div class="game-panel active" id="tab-snake">
+      <div class="snake-wrap">
+        <div class="score-bar">
+          <div class="score-box"><div class="s-lbl">Punteggio</div><div class="s-val" id="snake-score">0</div></div>
+          <div class="score-box"><div class="s-lbl">Livello</div><div class="s-val" id="snake-level">1</div></div>
+        </div>
+
+        <div style="position:relative;display:inline-block">
+          <canvas id="snake-canvas" width="400" height="400"></canvas>
+          <div class="game-overlay" id="snake-overlay">
+            <div style="font-size:3rem">🐍</div>
+            <h2 id="snake-overlay-title">Snake</h2>
+            <p  id="snake-overlay-msg">Clicca per iniziare</p>
+            <button class="btn btn-primary" id="snake-start-btn">▶ Inizia</button>
+          </div>
+        </div>
+
+        <p class="snake-hint">⬆⬇⬅➡ o W A S D per muoversi · P per pausa</p>
+
+        <div class="dpad">
+          <button class="dpad-btn dpad-u" data-dir="UP">▲</button>
+          <button class="dpad-btn dpad-l" data-dir="LEFT">◀</button>
+          <button class="dpad-btn dpad-r" data-dir="RIGHT">▶</button>
+          <button class="dpad-btn dpad-d" data-dir="DOWN">▼</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MEMORY ══ -->
+    <div class="game-panel" id="tab-memory">
+      <div class="memory-wrap">
+        <div class="score-bar">
+          <div class="score-box"><div class="s-lbl">Mosse</div><div class="s-val" id="mem-moves">0</div></div>
+          <div class="score-box"><div class="s-lbl">Coppie</div><div class="s-val" id="mem-pairs">0/8</div></div>
+          <div class="score-box"><div class="s-lbl">Tempo</div><div class="s-val" id="mem-time">0:00</div></div>
+          <button class="btn btn-secondary" id="mem-restart" style="height:fit-content">🔄 Nuova partita</button>
+        </div>
+        <div class="memory-grid" id="memory-grid"></div>
+        <div id="mem-win-msg" style="display:none;text-align:center;margin-top:1.5rem;font-size:1.1rem;color:var(--green)"></div>
+      </div>
+    </div>
+
+    <!-- ══ TIC-TAC-TOE ══ -->
+    <div class="game-panel" id="tab-ttt">
+      <div class="ttt-wrap">
+        <div class="ttt-scores">
+          <div class="score-box"><div class="s-lbl">Tu (X)</div><div class="s-val" id="ttt-x-score">0</div></div>
+          <div class="score-box"><div class="s-lbl">Pareggi</div><div class="s-val" id="ttt-d-score">0</div></div>
+          <div class="score-box"><div class="s-lbl">CPU (O)</div><div class="s-val" id="ttt-o-score">0</div></div>
+        </div>
+
+        <p class="ttt-status" id="ttt-status">Il tuo turno (X)</p>
+
+        <div class="ttt-board" id="ttt-board">
+          <div class="ttt-cell" data-i="0"></div>
+          <div class="ttt-cell" data-i="1"></div>
+          <div class="ttt-cell" data-i="2"></div>
+          <div class="ttt-cell" data-i="3"></div>
+          <div class="ttt-cell" data-i="4"></div>
+          <div class="ttt-cell" data-i="5"></div>
+          <div class="ttt-cell" data-i="6"></div>
+          <div class="ttt-cell" data-i="7"></div>
+          <div class="ttt-cell" data-i="8"></div>
+        </div>
+
+        <div class="ttt-mode">
+          <button class="btn btn-secondary" id="ttt-reset">🔄 Nuova partita</button>
+          <button class="btn btn-secondary" id="ttt-mode-btn">🤖 VS CPU</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /game-container -->
+
+  <script src="js/games.js"></script>
+</body>
+</html>
